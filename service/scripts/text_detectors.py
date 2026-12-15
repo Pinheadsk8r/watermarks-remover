@@ -313,8 +313,8 @@ class GumbelTextDetector:
             payload = detect_text(
                 text,
                 key,
-                window=self._window or DEFAULT_WINDOW,
-                threshold=self._threshold or DEFAULT_THRESHOLD,
+                window=self._window if self._window is not None else DEFAULT_WINDOW,
+                threshold=self._threshold if self._threshold is not None else DEFAULT_THRESHOLD,
             )
         except Exception as e:  # fail-soft contract: never raise
             report["error"] = f"keyed-Gumbel detection failed: {e}"
